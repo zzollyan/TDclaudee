@@ -282,6 +282,9 @@ table.bulk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,107,1
 .cutx.row .btn{min-width:140px;flex:none}
 .fab{display:none;position:fixed;right:18px;bottom:84px;z-index:45;width:54px;height:54px;border-radius:50%;border:0;background:var(--accbg);color:var(--accink);font-size:28px;font-weight:700;box-shadow:0 12px 28px -8px rgba(0,0,0,.6)}
 @media(max-width:1180px){.fab{display:block}.ins{grid-template-columns:1fr}}
+
+.chart .bar.neg{fill:var(--red);opacity:.8}
+.chart .bar.z{fill:var(--line2)}
 </style>
 </head>
 <body>
@@ -309,9 +312,9 @@ table.bulk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,107,1
    <div class="card stat"><div class="sh"><i class="ico" data-i="users"></i></div><small>KHÁCH HÀNG</small><b id="k4">0</b><em id="k4s"></em></div>
   </div>
   <div class="ins">
-   <section class="card"><div class="ct"><span>Doanh thu <small id="chSum"></small></span><div class="chips" id="chSeg"></div></div><div id="chart"></div></section>
+   <section class="card"><div class="ct"><span>Lợi nhuận <small id="chSum"></small></span><div class="chips" id="chSeg"></div></div><div id="chart"></div></section>
    <div class="stack">
-    <section class="card"><div class="ct">Mục tiêu tháng</div><div id="goalBox"></div></section>
+    <section class="card"><div class="ct">Mục tiêu lợi nhuận tháng</div><div id="goalBox"></div></section>
     <section class="card"><div class="ct">Món bán chạy <small>30 ngày</small></div><div id="topItems"></div></section>
    </div>
   </div>
@@ -356,7 +359,7 @@ table.bulk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,107,1
      <div id="presetList"></div>
      <div class="brow" style="margin-top:4px"><button class="btn ghost" data-act="preset-add">＋ Thêm giá</button></div></section>
     <section class="card"><div class="ct">Mục tiêu & hiệu ứng</div>
-     <div class="f"><label>Mục tiêu doanh thu tháng (VND, để trống = tắt)</label><input id="goalIn" inputmode="numeric" placeholder="VD: 5tr"></div>
+     <div class="f"><label>Mục tiêu lợi nhuận tháng (VND, để trống = tắt)</label><input id="goalIn" inputmode="numeric" placeholder="VD: 5tr"></div>
      <div class="f"><label>Đơn từ (VND) trở lên thì chiếu hiệu ứng</label><input id="bigIn" inputmode="numeric"></div>
      <div class="brow" style="margin-top:0"><button class="btn ghost" data-act="cut-test">Xem thử hiệu ứng</button></div></section>
     <section class="card"><div class="ct">Lời cảm ơn khách</div>
@@ -735,19 +738,22 @@ function renderSettings(){
  const l=$('presetList');if(l.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
  l.innerHTML=S.presets.map((x,i)=>`<div class="prow"><input data-pr="r" data-i="${i}" value="${x.r}" inputmode="numeric"><span>R$ →</span><input data-pr="p" data-i="${i}" value="${x.p}" inputmode="numeric"><span>đ</span><button class="btn danger sm" data-act="preset-del" data-i="${i}">✕</button></div>`).join('')||'<p class="hint">Chưa có giá mặc định.</p>';
 }
-function monRev(){return summary(...monR(0)).rev}
+const profitIn=(a,b)=>S.orders.filter(o=>o.t>=a&&o.t<b).reduce((x,o)=>x+o.amount,0)-S.deposits.filter(d=>d.t>=a&&d.t<b).reduce((x,d)=>x+d.cost,0);
+function monRev(){const [a,b]=monR(0);return profitIn(a,b)}
 function renderInsights(){
  const N=ui.chartN,today=sod(Date.now()),by={};
  S.orders.forEach(o=>{const d=sod(o.t);by[d]=(by[d]||0)+o.amount});
+ S.deposits.forEach(o=>{const d=sod(o.t);by[d]=(by[d]||0)-o.cost});
  const v=[];for(let i=N-1;i>=0;i--){const a=today-i*864e5;v.push({a,v:by[a]||0})}
- const mx=Math.max(1,...v.map(x=>x.v)),tot=v.reduce((x,y)=>x+y.v,0),W=640,H=210,L=8,B=26,T=12,bw=(W-L*2)/N;
- let g='';[0,.5,1].forEach(f=>{const y=T+(H-T-B)*(1-f);g+=`<line class="gl" x1="${L}" x2="${W-L}" y1="${y}" y2="${y}"/>`});
- v.forEach((x,i)=>{const h=Math.max(x.v>0?3:1,(H-T-B)*x.v/mx),xx=L+i*bw+bw*.15,y=H-B-h,dd=dmy(x.a).slice(0,5);g+=`<rect class="bar${i===N-1?' t':''}${x.v?'':' z'}" x="${xx.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${h.toFixed(1)}" rx="3"><title>${dd}: ${money(x.v)}</title></rect>`;if(N===7||i%5===0||i===N-1)g+=`<text x="${(xx+bw*.35).toFixed(1)}" y="${H-8}" text-anchor="middle">${dd}</text>`});
+ const mx=Math.max(0,...v.map(x=>x.v)),mn=Math.min(0,...v.map(x=>x.v)),rg=Math.max(1,mx-mn),tot=v.reduce((x,y)=>x+y.v,0),W=640,H=210,L=8,B=26,T=12,bw=(W-L*2)/N;
+ const yOf=val=>T+(H-T-B)*(mx-val)/rg,zy=yOf(0);
+ let g='';[mx,0,mn].filter((x,i,a)=>a.indexOf(x)===i).forEach(f=>{const y=yOf(f);g+=`<line class="gl" x1="${L}" x2="${W-L}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`});
+ v.forEach((x,i)=>{const y=yOf(x.v),h=Math.max(x.v!==0?3:1,Math.abs(zy-y)),top=x.v>=0?zy-h:zy,xx=L+i*bw+bw*.15,dd=dmy(x.a).slice(0,5);g+=`<rect class="bar${i===N-1?' t':''}${x.v<0?' neg':''}${x.v?'':' z'}" x="${xx.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${h.toFixed(1)}" rx="3"><title>${dd}: ${money(x.v)}</title></rect>`;if(N===7||i%5===0||i===N-1)g+=`<text x="${(xx+bw*.35).toFixed(1)}" y="${H-8}" text-anchor="middle">${dd}</text>`});
  $('chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`;
  $('chSum').textContent=money(tot)+' · TB '+money(tot/N)+'/ngày';
  $('chSeg').innerHTML=[7,30].map(n=>`<button class="chip s${N===n?' on':''}" data-act="chseg" data-n="${n}">${n} ngày</button>`).join('');
  const rev=monRev(),gl=S.goal;
- $('goalBox').innerHTML=gl>0?`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:22px">${money(rev)}</b><span class="mut">/ ${money(gl)}</span></div><div class="prog" style="height:9px;margin:12px 0 8px"><i style="width:${Math.min(100,rev/gl*100).toFixed(0)}%"></i></div><div class="mut">${rev>=gl?'Đã đạt mục tiêu · vượt '+money(rev-gl):'Đạt '+(rev/gl*100).toFixed(0)+'% · còn thiếu '+money(gl-rev)}</div>`:'<p class="hint">Chưa đặt mục tiêu doanh thu tháng.</p><button class="btn ghost sm" data-go="settings">Đặt mục tiêu</button>';
+ $('goalBox').innerHTML=gl>0?`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:22px" class="${rev<0?'r':''}">${money(rev)}</b><span class="mut">/ ${money(gl)}</span></div><div class="prog" style="height:9px;margin:12px 0 8px"><i style="width:${Math.max(0,Math.min(100,rev/gl*100)).toFixed(0)}%"></i></div><div class="mut">${rev>=gl?'Đã đạt mục tiêu · vượt '+money(rev-gl):'Đạt '+Math.max(0,rev/gl*100).toFixed(0)+'% · còn thiếu '+money(gl-rev)}</div>`:'<p class="hint">Chưa đặt mục tiêu lợi nhuận tháng.</p><button class="btn ghost sm" data-go="settings">Đặt mục tiêu</button>';
  const since=today-29*864e5,im={};
  S.orders.filter(o=>o.t>=since&&o.item).forEach(o=>{const k=o.item.toLowerCase();(im[k]||(im[k]={n:o.item,q:0,m:0})).q+=o.qty||1;im[k].m+=o.amount});
  const ti=Object.values(im).sort((a,b)=>b.q-a.q).slice(0,5);
@@ -1339,7 +1345,7 @@ function playCut(k,d){
  const cv=el.querySelector('canvas');
  if(k==='big'){confetti(cv,160);setTimeout(()=>closeCut(),4200)}else if(val>0)confetti(cv,k==='month'?200:110);
 }
-function goalCheck(m0){const g=S.goal;if(g>0&&m0<g&&monRev()>=g){playCut('big',{kicker:'ĐẠT MỤC TIÊU THÁNG',amount:g,label:'Chúc mừng! Doanh thu tháng đã chạm mục tiêu',sub:1});return true}return false}
+function goalCheck(m0){const g=S.goal;if(g>0&&m0<g&&monRev()>=g){playCut('big',{kicker:'ĐẠT MỤC TIÊU LỢI NHUẬN',amount:g,label:'Chúc mừng! Lợi nhuận tháng đã chạm mục tiêu',sub:1});return true}return false}
 function thankMsg(o){return (S.thanks||DEF_THANKS).replace(/\{(\w+)\}/g,(m,k)=>{const r={mon:o.item||'sản phẩm',robux:fmt(o.robux),tien:money(o.amount),sl:o.qty||1}[k];return r==null?m:r})}
 function copyText(t,ok){try{navigator.clipboard.writeText(t).then(()=>toast(ok||'Đã copy')).catch(()=>prompt('Copy nội dung:',t))}catch(e){prompt('Copy nội dung:',t)}}
 function bigCheck(os){
