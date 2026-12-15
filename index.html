@@ -322,6 +322,39 @@ table.bulk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,107,1
 .knav .btn:disabled{opacity:.35;pointer-events:none}
 .knav input[type=date]{width:auto;padding:6px 9px;font-size:12px;border-radius:var(--ri)}
 @media(max-width:720px){.klabel{min-width:0;flex:1}.knav{width:100%}}
+
+.toasts{display:none}
+.isl{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:130;background:#000;color:#fff;border-radius:26px;box-shadow:0 10px 30px -8px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.07);cursor:pointer;overflow:hidden;width:150px;height:36px;transition:width .55s cubic-bezier(.34,1.4,.5,1),height .55s cubic-bezier(.34,1.4,.5,1),border-radius .5s cubic-bezier(.34,1.4,.5,1);font-family:var(--font);-webkit-tap-highlight-color:transparent}
+.isl[data-m=idle]:hover{width:164px}
+.isl[data-m=peek]{width:min(380px,calc(100vw - 20px));height:118px;border-radius:32px;cursor:default}
+.isl[data-m=msg]{width:min(360px,calc(100vw - 20px));height:44px;border-radius:24px;cursor:default}
+.isl.err{box-shadow:0 10px 30px -8px rgba(0,0,0,.55),0 0 0 1px rgba(255,90,90,.6)}
+.isl-in{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font-size:12px;white-space:nowrap}
+.isl.pop .isl-in>*{animation:islIn .45s .12s both cubic-bezier(.22,1,.36,1)}
+@keyframes islIn{from{opacity:0;transform:scale(.88);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.isl .itx{color:rgba(255,255,255,.65)}
+.isl b.g{color:#4ade80}.isl b.r{color:#ff6b6b}
+.isl b{font-weight:800;font-size:13px}
+.idot{width:8px;height:8px;border-radius:50%;background:#6b7280;display:inline-block;flex:none}
+.idot.ok{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.idot.busy{background:#fbbf24;animation:ipulse 1s infinite}
+.idot.err{background:#ff5a5a}
+@keyframes ipulse{50%{opacity:.3}}
+.isl .im{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.isl .iu{border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:11px;padding:6px 12px;border-radius:14px;cursor:pointer}
+.isl .iu:hover{background:rgba(255,255,255,.28)}
+.isl .ip{width:100%;display:flex;flex-direction:column;gap:12px}
+.isl .ipt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.isl .ipt small{display:block;color:rgba(255,255,255,.5);font-size:10px;margin-bottom:2px}
+.isl .ipb{display:flex;gap:6px}
+.isl .ipb button{flex:1;border:0;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:11.5px;padding:9px 6px;border-radius:16px;cursor:pointer;transition:background .2s,transform .15s}
+.isl .ipb button:hover{background:rgba(255,255,255,.24)}
+.isl .ipb button:active{transform:scale(.94)}
+.isl .ipb button:first-child{background:#fff;color:#000}
+.isl .ipb button:last-child{flex:none;width:38px;display:grid;place-items:center}
+.main{padding-top:56px}
+.clock{display:none}
+@media(max-width:720px){.main{padding-top:58px}}
 </style>
 </head>
 <body>
@@ -431,6 +464,7 @@ table.bulk input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,107,1
 </nav>
 <datalist id="custList"></datalist><datalist id="itemList"></datalist>
 <div class="modal" id="modal"></div>
+<div class="isl" id="isl" data-m="idle" data-act="isl"><div class="isl-in"></div></div>
 <div class="toasts" id="toasts"></div>
 <input type="file" id="restoreFile" accept=".json,application/json" hidden>
 <script>
@@ -513,13 +547,28 @@ const presetFor=r=>S.presets.find(x=>x.r===r);
 const calcAmt=r=>r>0?Math.ceil(r*160/1000)*1000:0;
 const autoAmt=r=>{const p=presetFor(r);return p?p.p:calcAmt(r)};
 const kfmt=p=>p%1000===0?(p/1000)+'k':money(p);
+let islMode='idle',islT=null,islSnap=null;
+function sgn(v){return (v>0?'+':v<0?'−':'')+kfmt(Math.abs(v))}
+function islDay(){const a=sod(Date.now()),b=a+864e5,rev=S.orders.filter(o=>o.t>=a&&o.t<b).reduce((x,o)=>x+o.amount,0),cost=S.deposits.filter(d=>d.t>=a&&d.t<b).reduce((x,d)=>x+d.cost,0);return {rev,cost,p:rev-cost,n:S.orders.filter(o=>o.t>=a&&o.t<b).length}}
+function islDot(){return {off:'',busy:'busy',ok:'ok',err:'err'}[syncSt.k]||''}
+function islRender(m,msg){
+ const el=$('isl');if(!el||el===ghost)return;
+ const d=islDay(),prev=islMode;islMode=m;el.dataset.m=m;
+ let h='';
+ if(m==='idle')h=`<i class="idot ${islDot()}"></i><span class="itx">Hôm nay</span><b class="${d.p<0?'r':'g'}">${sgn(d.p)}</b>`;
+ else if(m==='peek')h=`<div class="ip"><div class="ipt"><div><small>Vốn</small><b>${kfmt(d.cost)||0}</b></div><div><small>Nhận</small><b>${kfmt(d.rev)||0}</b></div><div><small>Lợi nhuận</small><b class="${d.p<0?'r':'g'}">${sgn(d.p)||0}</b></div><div><small>Đơn</small><b>${d.n}</b></div></div><div class="ipb"><button data-act="add-open">＋ Thêm đơn</button><button data-act="bulk-open">Nhập nhiều</button><button data-act="cut-day">Tổng kết</button><button data-act="isl-sync" title="Đồng bộ"><i class="idot ${islDot()}"></i></button></div></div>`;
+ else h=`<span class="im">${esc(msg.t)}</span>`+(msg.undo?'<button class="iu" data-act="undo">Hoàn tác</button>':'');
+ el.classList.toggle('err',m==='msg'&&!!msg.err);
+ el.firstElementChild.innerHTML=h;
+ if(prev!==m){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+}
+function islHome(){clearTimeout(islT);islSnap=null;islRender('idle')}
+function islToggle(){if(islMode==='peek')islHome();else{clearTimeout(islT);islRender('peek')}}
 function toast(msg,o={}){
- const el=document.createElement('div');el.className='toast'+(o.err?' err':'');
- el.innerHTML=`<span>${esc(msg)}</span>`+(o.undo?'<button data-act="undo">Hoàn tác</button>':'');
- if(o.undo)el._snap=o.undo;
- $('toasts').appendChild(el);
- while($('toasts').children.length>3)$('toasts').firstChild.remove();
- setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)},o.undo?6000:3200);
+ clearTimeout(islT);
+ islRender('msg',{t:msg,undo:!!o.undo,err:!!o.err});
+ const el=$('isl');if(o.undo)el._snap=o.undo;else el._snap=null;
+ islT=setTimeout(islHome,o.undo?6000:3000);
 }
 
 function num(s){
@@ -739,6 +788,7 @@ function renderKPIs(){
  $('sideNote').textContent='Đã thu hồi '+t.rec.toFixed(0)+'% vốn';
  $('nbOrd').textContent=S.orders.length||'';
  $('nbCust').textContent=cs.length||'';
+ if(islMode!=='msg')islRender(islMode);
 }
 function renderLists(){
  const cs=customers().sort((a,b)=>b.last-a.last);
@@ -1096,9 +1146,11 @@ document.addEventListener('click',e=>{
  if(el.dataset.go){go(el.dataset.go);return}
  const a=el.dataset.act,d=el.dataset;
  if(a==='close')closeModal();
- else if(a==='undo'){const t=el.closest('.toast');if(t&&t._snap){replaceS(norm(JSON.parse(t._snap)));t.remove();toast('Đã hoàn tác')}}
+ else if(a==='undo'){const t=$('isl');if(t&&t._snap){const sn=t._snap;t._snap=null;replaceS(norm(JSON.parse(sn)));toast('Đã hoàn tác')}}
  else if(a==='save-order')saveOrder();
- else if(a==='add-open')openAdd();
+ else if(a==='add-open'){islHome();openAdd()}
+ else if(a==='isl-sync'){if(syncOn())syncNow();else{islHome();go('settings')}}
+ else if(a==='isl'){if(islMode!=='msg')islToggle()}
  else if(a==='kseg'){ui.kp=d.p;ui.ko=0;try{localStorage.setItem('robux_lean_kp',d.p)}catch(x){}renderKPIs()}
  else if(a==='k-prev'){ui.ko--;renderKPIs()}
  else if(a==='k-next'){if(ui.ko<0){ui.ko++;renderKPIs()}}
@@ -1183,7 +1235,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='kDate'){kJump
  if(t.id==='cNote'){S.notes[t.dataset.key]=t.value.trim();if(!S.notes[t.dataset.key])delete S.notes[t.dataset.key];touch();renderCustomers();return}
  if(t.id==='bigIn'){const v=num(t.value);if(v>0){S.bigAt=v;touch()}t.value=fmt(S.bigAt);return}if(t.dataset&&t.dataset.pr){const i=+t.dataset.i,v=num(t.value),k=t.dataset.pr;if(!(v>0)){t.value=S.presets[i][k];return}S.presets[i][k]=v;t.value=v;touch();renderPresetChips()}});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeModal();closeCut()}
+ if(e.key==='Escape'){closeModal();closeCut();if(islMode==='peek')islHome()}
  if(!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('modal').classList.contains('show')){
   const k=(e.key||'').toLowerCase();
   if(k==='arrowleft'&&ui.page==='sales'){ui.ko--;renderKPIs()}
@@ -1221,7 +1273,7 @@ function syncUI(){
  ch.className='syncchip '+m[0];tx.textContent=m[1];ch.title=syncSt.e||'';
  st.textContent=syncSt.k==='err'?syncSt.e:syncSt.k==='ok'?'Đã đồng bộ '+syncSt.t:'';
 }
-function setSync(k,e){syncSt={k,t:k==='ok'?hm(Date.now()):syncSt.t,e:e||''};syncUI()}
+function setSync(k,e){syncSt={k,t:k==='ok'?hm(Date.now()):syncSt.t,e:e||''};syncUI();if(islMode!=='msg')islRender(islMode)}
 function schedSync(){if(!syncOn())return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),1200)}
 async function sb(path,opt){
  const c=syncCfg();
@@ -1482,6 +1534,8 @@ function init(){
  autoCut();
 }
 init();
+
+document.addEventListener('click',e=>{if(islMode==='peek'&&e.target.isConnected&&!e.target.closest('#isl'))islHome()});
 
 </script>
 </body>
