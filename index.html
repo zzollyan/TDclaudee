@@ -406,12 +406,136 @@ input:focus,select:focus,textarea:focus{transform:scale(1.012)}
 .tr,tbody tr{transition:background .25s,transform .4s var(--liq)}
 @media(max-width:720px){.sidebtn{display:none}.app.nocol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== v4: Dark Premium Fintech ===== */
+:root{--bg:#090B10;--panel:#141820;--panel2:#1B202B;--line:#232a37;--line2:#323b4b;--ink:#f4f6fa;--mut:#9aa4b5;--dim:#667084;--acc:#C5F36B;--accbg:#C5F36B;--accsoft:rgba(197,243,107,.12);--inbg:#0e1218}
+:root:not([data-theme=terminal]):not([data-theme=paper]):not([data-theme=neon]){--r:18px;--rb:14px;--ri:12px}
+.sheet{border-radius:24px}
+.navpill{box-shadow:none}
+.main{overflow-x:clip}
+.topbar{flex-wrap:wrap}
+.topact{flex-wrap:wrap;justify-content:flex-end}
+.mbrand{display:none}
+.dchip,.clock{display:inline-flex!important;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.clock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dchip i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.dchip.ok i{background:var(--green)}.dchip.busy i{background:var(--amber)}.dchip.err i{background:var(--red)}
+.tbtn{display:inline-flex;align-items:center;gap:7px;border-radius:99px}
+.tbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tadd{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:8px 14px}
+:root[data-theme=dark] #profCard:not(.neg){background:var(--accbg);border-color:transparent;color:var(--accink)}
+:root[data-theme=dark] #profCard:not(.neg) small,:root[data-theme=dark] #profCard:not(.neg) em{color:rgba(17,26,2,.66)}
+:root[data-theme=dark] #profCard:not(.neg) b{color:var(--accink)}
+:root[data-theme=dark] #profCard:not(.neg) .ico{background:rgba(17,26,2,.12);color:var(--accink)}
+.cwrap{position:relative}
+.cplot{position:relative;display:flex;gap:2px;height:190px;margin:8px 0 26px}
+.cc{position:relative;flex:1;min-width:0;border-radius:8px;cursor:pointer;transition:background .2s}
+.cc:hover,.cc.sel{background:var(--hover)}
+.cc.sel{background:var(--accsoft)}
+.cbars{position:absolute;inset:0 10%}
+.cbars i{position:absolute;border-radius:4px;min-height:2px;transition:height .6s var(--liq2),top .6s var(--liq2)}
+.cbars .rv{left:0;width:48%;background:var(--line2)}
+.cbars .pv{right:0;width:48%;background:var(--acc)}
+.cbars .pv.neg{background:var(--red)}
+.cc.now .rv{background:var(--mut)}
+.cx{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-size:10px;color:var(--dim);white-space:nowrap}
+.czero{position:absolute;left:0;right:0;top:var(--z);border-top:1px dashed var(--line2);pointer-events:none}
+.ctip{position:absolute;top:-4px;z-index:6;min-width:158px;background:#05070a;color:#fff;border:1px solid var(--line2);border-radius:14px;padding:11px 13px;font-size:11.5px;pointer-events:none;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .18s,transform .3s var(--liq);box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+.ctip.on{opacity:1;transform:none}
+.ctip b{display:block;margin-bottom:6px;font-size:12px}
+.ctip div{display:flex;justify-content:space-between;gap:14px;padding:2px 0}
+.ctip span{color:rgba(255,255,255,.6)}.ctip em{font-style:normal;font-weight:700}
+.ctip em.g{color:#4ade80}.ctip em.r{color:#ff6b7f}
+.ctip small{display:block;margin-top:5px;color:rgba(255,255,255,.45)}
+.clegend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--mut)}
+.clegend span{display:inline-flex;align-items:center;gap:6px}
+.clegend i{width:10px;height:10px;border-radius:3px}
+.lg1{background:var(--line2)}.lg2{background:var(--acc)}.lg3{background:var(--red)}
+.qx{display:none}.rs{display:none}
+.cl2{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+.fg2>.f:last-child input[type=datetime-local]{min-width:0}
+@media(min-width:721px){.tadd{display:inline-flex}}
+@media(max-width:720px){
+ body{font-size:14px}
+ .main{padding:58px 14px 104px}
+ .topbar{gap:10px;margin-bottom:14px}
+ .tl{flex:1 1 100%;gap:10px}
+ .mbrand{display:block;flex:none}
+ .mbrand .mark{width:38px;height:38px}
+ .topact{flex:1 1 100%;justify-content:space-between;gap:8px}
+ .topact .dchip,.topact .clock{padding:6px 10px;font-size:10.5px}
+ .tbtn{padding:0;width:38px;height:34px;justify-content:center;margin-left:auto}
+ .tbtn span{display:none}
+ .tadd{display:none}
+ .kbar{flex-direction:column;align-items:stretch;gap:10px}
+ #kSeg{display:grid;grid-template-columns:repeat(4,1fr)}
+ #kSeg .chip{text-align:center;padding:9px 4px;min-height:38px}
+ .knav{flex-wrap:wrap;gap:8px;width:100%}
+ .klabel{flex:1 1 calc(100% - 112px);min-width:0;order:0;font-size:13px}
+ .knav>[data-act=k-prev]{order:-1}
+ .knav>#kDate{flex:1 1 140px;min-height:40px;font-size:14px}
+ .knav .btn.sm{min-width:44px;min-height:40px}
+ .stats4{grid-template-columns:1fr 1fr;gap:10px}
+ .stat{padding:14px 14px 13px;border-radius:18px}
+ .stat b{font-size:20px}
+ .stat small{font-size:10px;letter-spacing:.4px}
+ .stat em{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ico{width:32px;height:32px}
+ .ins{gap:12px}
+ .card{padding:16px;border-radius:18px;margin-bottom:12px}
+ .ct{font-size:14px;margin-bottom:12px}
+ .ct small{display:block;margin:3px 0 0}
+ .cplot{height:150px}
+ .ctip{min-width:140px}
+ .logw{border:0;max-height:none;overflow:visible;border-radius:0}
+ table.log,table.log tbody,table.log tfoot{display:block;width:100%}
+ table.log thead{display:none}
+ table.log tr[data-act]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c a" "i r" "t n";gap:6px 12px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;cursor:pointer}
+ table.log tr[data-act]:active{transform:scale(.985)}
+ table.log tr[data-act] td{display:block;padding:0;border:0;background:none!important;min-width:0}
+ table.log .c-c{grid-area:c}
+ table.log .c-a{grid-area:a;text-align:right;font-size:15px;font-weight:800;color:var(--acc);align-self:center}
+ table.log .c-i{grid-area:i;font-size:12.5px}
+ table.log .c-r{grid-area:r;text-align:right;font-size:11.5px;color:var(--mut)}
+ table.log .c-t{grid-area:t;font-size:11px}
+ table.log .c-n{grid-area:n;text-align:right;font-size:11px}
+ table.log .c-q{display:none!important}
+ .qx{display:inline;color:var(--mut);font-weight:700}.rs{display:inline}
+ table.log tr.day{display:block}
+ table.log tr.day td{display:flex;flex-wrap:wrap;gap:3px 12px;padding:14px 2px 8px;background:none;border:0;align-items:baseline}
+ table.log tr.day td span{margin:0}
+ table.log tfoot tr{display:flex;justify-content:space-between;padding:10px 4px}
+ table.log tfoot td{display:block;position:static;background:none;border:0;padding:0}
+ table.log tfoot td:nth-child(2),table.log tfoot td:nth-child(3),table.log tfoot td:nth-child(5){display:none}
+ table.log td.empty{display:block;padding:28px 8px}
+ .toolbar input{max-width:none;width:100%;min-height:44px}
+ .toolbar .chips{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:2px;scrollbar-width:none}
+ .toolbar .chips::-webkit-scrollbar{display:none}
+ .toolbar .chip{flex:none}
+ .acts{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+ .acts .btn{flex:1 1 auto}
+ .btn{min-height:44px}.btn.sm{min-height:40px}
+ .chip{min-height:36px}.chip.s{min-height:34px}
+ input,select,textarea{font-size:16px;min-height:46px}
+ .modal{align-items:flex-end;padding:0}
+ .sheet{width:100%;max-height:92vh;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+ .modal.show .sheet,.modal.first .sheet{animation:sheetUp .55s var(--liq2)}
+ @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+ .fg3{grid-template-columns:1fr 1fr}
+ .fg3>.f:last-child{grid-column:1/-1}
+ .brow{flex-wrap:wrap}.brow .btn{flex:1 1 40%}
+ .bottomnav{padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(20,24,32,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .bottomnav .navbtn{min-height:56px;border-radius:16px;font-size:10.5px}
+ .bottomnav .navbtn.active{color:var(--acc);background:var(--accsoft)}
+ .fab{width:56px;height:56px;bottom:86px;right:16px}
+}
+@media(max-width:720px){.stats4 .stat{margin-bottom:0}.stats4{margin-bottom:12px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
- <div class="brand"><div class="mark" id="mk"></div><div><b>RobuxTrade</b><small>Quản lý khách hàng</small></div></div>
+ <div class="brand"><div class="mark" id="mk"></div><div><b>Robux Tracker</b><small>Quản lý kinh doanh</small></div></div>
  <div class="navlabel">MENU</div>
  <i class="navpill" id="navPill"></i>
  <button class="navbtn active" data-nav="sales" data-go="sales"><span class="ni"></span>Bán hàng<span class="nb" id="nbOrd"></span></button>
@@ -424,7 +548,7 @@ input:focus,select:focus,textarea:focus{transform:scale(1.012)}
  </div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="tl"><button class="sidebtn on" id="sideBtn" data-act="side-toggle" title="Ẩn/hiện thanh bên ([)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 4v16"/></svg></button><div><h1 id="pageTitle">Bán hàng</h1><p id="pageSub"></p></div></div><div class="topact"><div class="clock" id="topClock"></div><button class="btn ghost sm" data-act="theme" id="themeBtn">Sáng / Tối</button></div></header>
+ <header class="topbar"><div class="tl"><div class="mbrand"><div class="mark" id="mk2"></div></div><button class="sidebtn on" id="sideBtn" data-act="side-toggle" title="Ẩn/hiện thanh bên ([)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 4v16"/></svg></button><div><h1 id="pageTitle">Bán hàng</h1><p id="pageSub"></p></div></div><div class="topact"><div class="dchip" id="dataChip"><i></i><span>Lưu trên máy này</span></div><div class="clock" id="topClock"></div><button class="btn ghost sm tbtn" data-act="theme" id="themeBtn">Giao diện</button><button class="btn sm tadd" data-act="add-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Thêm đơn</span></button></div></header>
 
  <section class="page active" id="p-sales">
   <div class="kbar"><div class="chips" id="kSeg"></div><div class="knav" id="knav"><button class="btn ghost sm" data-act="k-prev" title="Lùi (←)">‹</button><span class="klabel" id="kLabel"></span><button class="btn ghost sm" id="kNext" data-act="k-next" title="Tiến (→)">›</button><input type="date" id="kDate"><button class="btn ghost sm" data-act="k-now">Hiện tại</button></div></div>
@@ -435,7 +559,7 @@ input:focus,select:focus,textarea:focus{transform:scale(1.012)}
    <div class="card stat"><div class="sh"><i class="ico" data-i="users"></i></div><small>KHÁCH HÀNG</small><b id="k4">0</b><em id="k4s"></em></div>
   </div>
   <div class="ins">
-   <section class="card"><div class="ct"><span>Lợi nhuận <small id="chSum"></small></span><div class="chips" id="chSeg"></div></div><div id="chart"></div></section>
+   <section class="card"><div class="ct"><span>Doanh thu &amp; lợi nhuận <small id="chSum"></small></span><div class="chips" id="chSeg"></div></div><div id="chart"></div></section>
    <div class="stack">
     <section class="card"><div class="ct">Mục tiêu lợi nhuận tháng</div><div id="goalBox"></div></section>
     <section class="card"><div class="ct">Món bán chạy <small>30 ngày</small></div><div id="topItems"></div></section>
@@ -455,7 +579,7 @@ input:focus,select:focus,textarea:focus{transform:scale(1.012)}
    <div class="card stat"><small>TB / KHÁCH</small><b id="cs3">0đ</b><em>tiền nhận</em></div>
    <div class="card stat"><small>KHÁCH CHI NHIỀU NHẤT</small><b id="cs4" style="font-size:16px">—</b><em id="cs4s"></em></div>
   </div>
-  <div class="card ctool"><input id="cSearch" placeholder="Tìm theo link, SĐT, món, ghi chú..."><div class="chips" id="cSeg"></div><div class="acts" style="margin-left:auto"><button class="btn" data-act="flex-open">📸 Chụp danh sách</button><button class="btn ghost" data-act="xls">Xuất Excel</button></div></div>
+  <div class="card ctool"><input id="cSearch" placeholder="Tìm theo link, SĐT, món, ghi chú..."><div class="chips" id="cSeg"></div><div class="acts" style="margin-left:auto"><button class="btn" data-act="flex-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Chụp danh sách</button><button class="btn ghost" data-act="xls">Xuất Excel</button></div></div>
   <section class="card"><div class="logw"><table class="log"><thead id="cHead"></thead><tbody id="cBody"></tbody></table></div></section>
  </section>
 
@@ -542,7 +666,11 @@ const IC={
  wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',
  db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
  up:'<path d="M4 17l6-6 4 4 6-8"/><path d="M15 7h5v5"/>',
- hex:'<path d="M12 2l8 4.5v9L12 22l-8-6.5v-9z"/><path d="M9 12h6"/>'
+ hex:'<path d="M12 2l8 4.5v9L12 22l-8-6.5v-9z"/><path d="M9 12h6"/>',
+ palette:'<path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2.1-.5-1.2.2-2.4 1.6-2.4H17a4 4 0 004-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
+ camera:'<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 
@@ -822,7 +950,7 @@ function renderKPIs(){
  const cost=ds.reduce((x,d)=>x+d.cost,0),rbIn=ds.reduce((x,d)=>x+(d.robux||0),0),rev=os.reduce((x,o)=>x+o.amount,0),qty=os.reduce((x,o)=>x+(o.qty||1),0),rbOut=os.reduce((x,o)=>x+(o.robux||0),0),profit=rev-cost;
  const keys=[...new Set(os.map(o=>o.key))],before=new Set(S.orders.filter(o=>o.t<a).map(o=>o.key)),fresh=keys.filter(k=>!before.has(k)).length;
  $('kSeg').innerHTML=[['day','Ngày'],['week','Tuần'],['month','Tháng'],['all','Tất cả']].map(([k,l])=>`<button class="chip s${ui.kp===k?' on':''}" data-act="kseg" data-p="${k}">${l}</button>`).join('');
- $('knav').style.display=all?'none':'flex';
+ $('knav').style.display=all?'none':'';
  $('kLabel').textContent=kLabel(a,b);
  if(!all&&document.activeElement!==$('kDate'))$('kDate').value=isoD(a);
  $('kNext').disabled=ui.ko>=0;
@@ -870,7 +998,7 @@ function renderLog(){
   const d=dmy(o.t);
   if(d!==cur){cur=d;const x=byDay[d];html+=`<tr class="day"><td colspan="7"><b>${d===dmy(Date.now())?'Hôm nay · '+d:d}</b><span>${x.n} đơn</span><span>${x.q} SP</span><span>${fmt(x.r)} R$</span><span class="l">${money(x.m)}</span></td></tr>`}
   const nm=(S.names[o.key]||'Anonymous');
-  html+=`<tr data-act="ord-edit" data-id="${esc(o.id)}"><td class="mut">${hm(o.t)}</td><td><span class="clink" data-act="cust-open" data-key="${esc(o.key)}">${av(nm,'sm',o.key)}<span style="display:block;min-width:0"><span class="cn pn">${esc(nm)}</span>${o.contact?`<div class="mut" style="display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;font-size:10.5px">${linkHtml(o.contact)}</div>`:''}</span></span></td><td>${o.item?`<span class="pn">${esc(o.item)}</span>`:'<span class="mut">—</span>'}</td><td class="num">${o.qty||1}</td><td class="num">${o.robux?fmt(o.robux):'—'}</td><td class="num l">${money(o.amount)}</td><td class="mut"><span class="pn">${esc(o.note)}</span></td></tr>`;
+  html+=`<tr data-act="ord-edit" data-id="${esc(o.id)}"><td class="mut c-t" data-l="Giờ">${hm(o.t)}</td><td class="c-c" data-l="Khách"><span class="clink" data-act="cust-open" data-key="${esc(o.key)}">${av(nm,'sm',o.key)}<span style="display:block;min-width:0"><span class="cn pn">${esc(nm)}</span>${o.contact?`<div class="mut cl2">${linkHtml(o.contact)}</div>`:''}</span></span></td><td class="c-i" data-l="Món">${o.item?`<span class="pn">${esc(o.item)}</span>`:'<span class="mut">—</span>'}<span class="qx"> ×${o.qty||1}</span></td><td class="num c-q" data-l="SL">${o.qty||1}</td><td class="num c-r" data-l="Robux">${o.robux?fmt(o.robux)+'<span class="rs"> R$</span>':'—'}</td><td class="num l c-a" data-l="Tiền nhận">${money(o.amount)}</td><td class="mut c-n" data-l="Ghi chú">${o.note?`<span class="pn">${esc(o.note)}</span>`:''}</td></tr>`;
  }
  $('orderTable').innerHTML=html;
  const tr=list.reduce((s,o)=>s+(o.robux||0),0),tm=list.reduce((s,o)=>s+(o.amount||0),0),tq=list.reduce((s,o)=>s+(o.qty||1),0);
@@ -915,18 +1043,28 @@ function renderSettings(){
 }
 const profitIn=(a,b)=>S.orders.filter(o=>o.t>=a&&o.t<b).reduce((x,o)=>x+o.amount,0)-S.deposits.filter(d=>d.t>=a&&d.t<b).reduce((x,d)=>x+d.cost,0);
 function monRev(){const [a,b]=monR(0);return profitIn(a,b)}
+function chartDays(){
+ const today=sod(Date.now());let N=ui.chartN;
+ if(!N){const ts=S.orders.map(o=>o.t).concat(S.deposits.map(d=>d.t));const f=ts.length?sod(Math.min(...ts)):today;N=Math.min(366,Math.max(7,Math.round((today-f)/864e5)+1))}
+ const by={};
+ S.orders.forEach(o=>{const d=sod(o.t);(by[d]||(by[d]={r:0,c:0,n:0})).r+=o.amount;by[d].n++});
+ S.deposits.forEach(o=>{const d=sod(o.t);(by[d]||(by[d]={r:0,c:0,n:0})).c+=o.cost});
+ const v=[];for(let i=N-1;i>=0;i--){const a=today-i*864e5,x=by[a]||{r:0,c:0,n:0};v.push({a,r:x.r,c:x.c,n:x.n,p:x.r-x.c})}
+ return v;
+}
 function renderInsights(){
- const N=ui.chartN,today=sod(Date.now()),by={};
- S.orders.forEach(o=>{const d=sod(o.t);by[d]=(by[d]||0)+o.amount});
- S.deposits.forEach(o=>{const d=sod(o.t);by[d]=(by[d]||0)-o.cost});
- const v=[];for(let i=N-1;i>=0;i--){const a=today-i*864e5;v.push({a,v:by[a]||0})}
- const mx=Math.max(0,...v.map(x=>x.v)),mn=Math.min(0,...v.map(x=>x.v)),rg=Math.max(1,mx-mn),tot=v.reduce((x,y)=>x+y.v,0),W=640,H=210,L=8,B=26,T=12,bw=(W-L*2)/N;
- const yOf=val=>T+(H-T-B)*(mx-val)/rg,zy=yOf(0);
- let g='';[mx,0,mn].filter((x,i,a)=>a.indexOf(x)===i).forEach(f=>{const y=yOf(f);g+=`<line class="gl" x1="${L}" x2="${W-L}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`});
- v.forEach((x,i)=>{const y=yOf(x.v),h=Math.max(x.v!==0?3:1,Math.abs(zy-y)),top=x.v>=0?zy-h:zy,xx=L+i*bw+bw*.15,dd=dmy(x.a).slice(0,5);g+=`<rect class="bar${i===N-1?' t':''}${x.v<0?' neg':''}${x.v?'':' z'}" x="${xx.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${h.toFixed(1)}" rx="3"><title>${dd}: ${money(x.v)}</title></rect>`;if(N===7||i%5===0||i===N-1)g+=`<text x="${(xx+bw*.35).toFixed(1)}" y="${H-8}" text-anchor="middle">${dd}</text>`});
- $('chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`;
- $('chSum').textContent=money(tot)+' · TB '+money(tot/N)+'/ngày';
- $('chSeg').innerHTML=[7,30].map(n=>`<button class="chip s${N===n?' on':''}" data-act="chseg" data-n="${n}">${n} ngày</button>`).join('');
+ const today=sod(Date.now()),v=chartDays(),N=v.length;
+ const mx=Math.max(1,...v.map(x=>x.r),...v.map(x=>x.p)),mn=Math.min(0,...v.map(x=>x.p)),rg=mx-mn,tot=v.reduce((x,y)=>x+y.p,0),totR=v.reduce((x,y)=>x+y.r,0);
+ const Y=val=>((mx-val)/rg*100).toFixed(2),zy=Y(0),step=N<=7?1:N<=31?5:Math.ceil(N/6);
+ let g='';
+ v.forEach((x,i)=>{
+  const rh=(x.r/rg*100).toFixed(2),ph=(Math.abs(x.p)/rg*100).toFixed(2),pt=x.p>=0?Y(x.p):zy;
+  g+=`<div class="cc${i===N-1?' now':''}" data-i="${i}"><div class="cbars"><i class="rv" style="top:${Y(x.r)}%;height:${rh}%"></i><i class="pv${x.p<0?' neg':''}" style="top:${pt}%;height:${ph}%"></i></div><span class="cx">${(i%step===0||i===N-1)?dmy(x.a).slice(0,5):''}</span></div>`;
+ });
+ $('chart').innerHTML=`<div class="cwrap"><div class="cplot" style="--z:${zy}%">${g}<div class="czero"></div></div><div class="ctip" id="ctip"></div></div><div class="clegend"><span><i class="lg1"></i>Doanh thu</span><span><i class="lg2"></i>Lợi nhuận</span><span><i class="lg3"></i>Lỗ</span></div>`;
+ ui.chartV=v;
+ $('chSum').textContent='LN '+money(tot)+' · DT '+money(totR);
+ $('chSeg').innerHTML=[[7,'7 ngày'],[30,'30 ngày'],[0,'Tất cả']].map(([n,l])=>`<button class="chip s${ui.chartN===n?' on':''}" data-act="chseg" data-n="${n}">${l}</button>`).join('');
  const rev=monRev(),gl=S.goal;
  $('goalBox').innerHTML=gl>0?`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-size:22px" class="${rev<0?'r':''}">${money(rev)}</b><span class="mut">/ ${money(gl)}</span></div><div class="prog" style="height:9px;margin:12px 0 8px"><i style="width:${Math.max(0,Math.min(100,rev/gl*100)).toFixed(0)}%"></i></div><div class="mut">${rev>=gl?'Đã đạt mục tiêu · vượt '+money(rev-gl):'Đạt '+Math.max(0,rev/gl*100).toFixed(0)+'% · còn thiếu '+money(gl-rev)}</div>`:'<p class="hint">Chưa đặt mục tiêu lợi nhuận tháng.</p><button class="btn ghost sm" data-go="settings">Đặt mục tiêu</button>';
  const since=today-29*864e5,im={};
@@ -1011,7 +1149,7 @@ function detect(){
  setStat(c?'Khách cũ · <b>'+c.n+' đơn</b> · '+money(c.paid):'Khách mới');
 }
 function resetForm(){
- ['contact','item','robux','amount','note'].forEach(i=>$(i).value='');$('qty').value='1';
+ ['contact','item','robux','amount','note'].forEach(i=>$(i).value='');$('qty').value='1';ui.aT0=loc(Date.now());$('aT').value=ui.aT0;
  ui.touched={};ui.nameTouched=false;ui.presetI=-1;ui.tok++;itemTok++;renderPresetChips();
  setStat('');$('itemHint').textContent='';hintAmt();
  $('contact').focus();
@@ -1027,6 +1165,7 @@ function saveOrder(){
  const amount=Math.round(amtVnd());
  if(!(amount>0)){toast('Nhập số tiền nhận',{err:1});$('amount').focus();return}
  const o=mkOrder($('contact').value,$('item').value.trim(),Math.max(1,parseInt($('qty').value,10)||1),num($('robux').value)||0,amount,$('note').value.trim());
+ const tv=$('aT').value;if(tv&&tv!==ui.aT0){const tt=new Date(tv).getTime();if(tt>0)o.t=tt}
  const m0=monRev();
  mutate(()=>S.orders.push(o),'Đã lưu đơn · '+money(amount));
  if(!goalCheck(m0))bigCheck([o]);
@@ -1119,9 +1258,9 @@ function openAdd(){
  <div class="f" style="margin-top:28px"><label>Khách mua gì</label><input id="item" list="itemList" autocomplete="off" placeholder="Tên món hoặc link Game Pass"><span class="hintline" id="itemHint"></span></div>
  <div class="chips items" id="itemChips" style="margin:6px 0 18px"></div>
  <div class="fg3"><div class="f"><label>Số lượng</label><input id="qty" inputmode="numeric" value="1" autocomplete="off"></div><div class="f"><label>Robux</label><input id="robux" inputmode="decimal" autocomplete="off" placeholder="1000"></div><div class="f"><label>Tiền nhận (VND)</label><input id="amount" inputmode="decimal" autocomplete="off" placeholder="250k"></div></div>
- <div class="f"><label>Ghi chú</label><input id="note" autocomplete="off" placeholder="Không bắt buộc"></div>
+ <div class="fg2"><div class="f"><label>Ghi chú</label><input id="note" autocomplete="off" placeholder="Không bắt buộc"></div><div class="f"><label>Thời gian giao dịch</label><input id="aT" type="datetime-local"></div></div>
  <div class="brow"><button class="btn ghost" data-act="close">Xong</button><button class="btn" data-act="save-order">Lưu đơn ↵</button></div>`);
- ui.touched={};ui.presetI=-1;renderLists();renderPresetChips();setTimeout(()=>$('contact').focus(),80);
+ ui.touched={};ui.presetI=-1;ui.aT0=loc(Date.now());$('aT').value=ui.aT0;renderLists();renderPresetChips();setTimeout(()=>$('contact').focus(),80);
 }
 const dt={};
 function onDQuick(){
@@ -1326,6 +1465,7 @@ function syncUI(){
  const ch=$('syncChip'),tx=$('syncTxt'),st=$('syncState');
  const m={off:['','Chưa bật đồng bộ'],busy:['busy','Đang đồng bộ…'],ok:['ok','Đã đồng bộ '+syncSt.t],err:['err','Lỗi đồng bộ']}[syncSt.k];
  ch.className='syncchip '+m[0];tx.textContent=m[1];ch.title=syncSt.e||'';
+ const dc=$('dataChip');if(dc!==ghost){dc.className='dchip '+m[0];dc.querySelector('span').textContent=syncSt.k==='ok'?'Đã đồng bộ '+syncSt.t:syncSt.k==='busy'?'Đang đồng bộ…':syncSt.k==='err'?'Lỗi đồng bộ':'Lưu trên máy này'}
  st.textContent=syncSt.k==='err'?syncSt.e:syncSt.k==='ok'?'Đã đồng bộ '+syncSt.t:'';
 }
 function setSync(k,e){syncSt={k,t:k==='ok'?hm(Date.now()):syncSt.t,e:e||''};syncUI();if(islMode!=='msg')islRender(islMode)}
@@ -1427,7 +1567,7 @@ function renderThemes(){
 function applyTheme(t){
  if(!THEMES.some(x=>x[0]===t))t='dark';
  ui.theme=t;document.documentElement.setAttribute('data-theme',t);
- $('themeBtn').textContent='🎨 '+THEMES.find(x=>x[0]===t)[1];
+ $('themeBtn').innerHTML=ic('palette')+'<span>'+THEMES.find(x=>x[0]===t)[1]+'</span>';
  renderThemes();
  try{document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor}catch(e){}
 }
@@ -1460,7 +1600,7 @@ function drawFlex(){
  g=c.createRadialGradient(W,H,0,W,H,720);g.addColorStop(0,'rgba(61,220,151,.16)');g.addColorStop(1,'rgba(61,220,151,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
  c.fillStyle='#c6f04e';rr(c,64,64,44,44,13);c.fill();
  c.fillStyle='#111a02';c.font='800 26px '+FONT;c.textAlign='center';c.fillText('R',86,96);
- c.textAlign='left';c.fillStyle='#e8ecf2';c.font='800 24px '+FONT;c.fillText('RobuxTrade',124,95);
+ c.textAlign='left';c.fillStyle='#e8ecf2';c.font='800 24px '+FONT;c.fillText('Robux Tracker',124,95);
  c.textAlign='right';c.fillStyle='#8b95a5';c.font='600 20px '+FONT;c.fillText(dmy(Date.now()),W-64,94);
  c.textAlign='left';c.fillStyle='#ffffff';c.font='800 64px '+FONT;c.fillText(clip(c,F.title||'Top khách hàng',W-128),64,210);
  c.fillStyle='#c6f04e';c.font='700 24px '+FONT;c.fillText(list.length?'Top '+list.length+' khách chi nhiều nhất':'Chưa có khách',64,252);
@@ -1488,7 +1628,7 @@ function drawFlex(){
   c.fillStyle='#8b95a5';c.font='500 19px '+FONT;c.fillText(cu.n+' đơn · '+cu.qty+' sản phẩm'+(cu.n>=2?' · Khách thân thiết':''),232,y+68);
   c.textAlign='right';c.fillStyle='#c6f04e';c.font='800 32px '+FONT;c.fillText(F.money?money(cu.paid):fmt(cu.robux)+' R$',W-92,y+52);
  });
- c.textAlign='center';c.fillStyle='#5d6676';c.font='600 18px '+FONT;c.fillText('RobuxTrade · '+dmy(Date.now()),W/2,H-48);
+ c.textAlign='center';c.fillStyle='#5d6676';c.font='600 18px '+FONT;c.fillText('Robux Tracker · '+dmy(Date.now()),W/2,H-48);
 }
 function fxCtl(){
  const F=ui.flex,ch=(k,v,l,on)=>`<button class="chip s${on?' on':''}" data-act="fx" data-k="${k}" data-v="${v}">${l}</button>`;
@@ -1574,10 +1714,10 @@ function autoCut(){
  else if(seen.d!==dk&&summary(...dayR(-1)).n>0)setTimeout(()=>cutDay(-1),900);
 }
 
-function tick(){const d=new Date(),w=['CN','T2','T3','T4','T5','T6','T7'][d.getDay()];$('topClock').textContent=w+', '+dmy(d)+' · '+hm(d)}
+function tick(){const d=new Date(),w=['CN','T2','T3','T4','T5','T6','T7'][d.getDay()];$('topClock').innerHTML=ic('cal')+'<span>'+w+', '+dmy(d)+'</span>'}
 function init(){
  S=load();
- $('mk').innerHTML=ic('hex');
+ $('mk').innerHTML=ic('hex');$('mk2').innerHTML=ic('hex');
  document.querySelectorAll('.ni').forEach((e,i)=>{e.innerHTML=ic(['sales','users','wallet','db'][i%4])});
  let th='dark';try{th=localStorage.getItem(TK)||'dark'}catch(e){}applyTheme(th);syncUI();
  document.querySelectorAll('.ico[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
@@ -1609,6 +1749,22 @@ try{if(localStorage.getItem('robux_lean_side')==='1')document.querySelector('.ap
 window.addEventListener('resize',navPill);
 setTimeout(navPill,60);
 document.fonts&&document.fonts.ready.then(navPill);
+
+(function(){
+ const show=e=>{
+  const c=e.target.closest&&e.target.closest('.cc');const tip=$('ctip');if(tip===ghost)return;
+  if(!c){tip.classList.remove('on');return}
+  const x=(ui.chartV||[])[+c.dataset.i];if(!x)return;
+  const w=tip.parentNode.getBoundingClientRect(),r=c.getBoundingClientRect();
+  tip.innerHTML=`<b>${dmy(x.a)}</b><div><span>Doanh thu</span><em>${money(x.r)}</em></div><div><span>Vốn nhập</span><em>${money(x.c)}</em></div><div><span>Lợi nhuận</span><em class="${x.p<0?'r':'g'}">${money(x.p)}</em></div><small>${x.n} đơn</small>`;
+  tip.classList.add('on');
+  const tw=tip.offsetWidth;let l=r.left-w.left+r.width/2-tw/2;l=Math.max(0,Math.min(w.width-tw,l));tip.style.left=l+'px';
+  document.querySelectorAll('.cc.sel').forEach(z=>z.classList.remove('sel'));c.classList.add('sel');
+ };
+ document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;if(e.target.closest&&e.target.closest('#chart'))show(e)});
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chart'))show(e);else{const t=$('ctip');if(t!==ghost)t.classList.remove('on')}});
+ document.addEventListener('mouseout',e=>{if(!matchMedia('(hover:hover)').matches)return;if(e.target.closest&&e.target.closest('#chart')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#chart'))){const t=$('ctip');if(t!==ghost)t.classList.remove('on')}});
+})();
 
 </script>
 </body>
